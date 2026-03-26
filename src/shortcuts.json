@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "shortcuts": [
+    { "action": "errorWrap",           "key": "Ctrl+Shift+E" },
+
+    { "action": "pasteCopy",           "key": "Ctrl+Alt+C" },
+    { "action": "pasteInsert",         "key": "Ctrl+Alt+I" },
+    { "action": "pasteDuplicate",      "key": "Ctrl+Alt+D" },
+    { "action": "pasteTranspose",      "key": "Ctrl+Alt+T" },
+
+    { "action": "toggleGridlines",     "key": "Ctrl+Alt+G" },
+    { "action": "zoomIn",              "key": "Ctrl+Alt+=" },
+    { "action": "zoomOut",             "key": "Ctrl+Alt+-" },
+
+    { "action": "rowHeightCycle",      "key": "Ctrl+Alt+Shift+PageUp" },
+    { "action": "colWidthCycle",       "key": "Ctrl+Alt+Shift+PageDown" },
+    { "action": "groupRow",            "key": "Ctrl+Alt+Shift+Right" },
+    { "action": "groupColumn",         "key": "Ctrl+Alt+Shift+Down" },
+    { "action": "ungroupRow",          "key": "Ctrl+Alt+Shift+Left" },
+    { "action": "ungroupColumn",       "key": "Ctrl+Alt+Shift+Up" },
+    { "action": "expandAllRows",       "key": "Ctrl+Alt+Shift+=" },
+    { "action": "collapseAllRows",     "key": "Ctrl+Alt+Shift+-" },
+
+    { "action": "generalNumberCycle",  "key": "Ctrl+Shift+1" },
+    { "action": "dateCycle",           "key": "Ctrl+Shift+2" },
+    { "action": "currencyCycle",       "key": "Ctrl+Shift+4" },
+    { "action": "percentCycle",        "key": "Ctrl+Shift+5" },
+    { "action": "multipleCycle",       "key": "Ctrl+Shift+8" },
+    { "action": "binaryCycle",         "key": "Ctrl+Shift+Y" },
+    { "action": "increaseDecimals",    "key": "Ctrl+," },
+    { "action": "decreaseDecimals",    "key": "Ctrl+." },
+
+    { "action": "blueBlackToggle",     "key": "Ctrl+Shift+;" },
+    { "action": "fontColorCycle",      "key": "Ctrl+Shift+'" },
+    { "action": "fillColorCycle",      "key": "Ctrl+Shift+K" },
+    { "action": "borderColorCycle",    "key": "Ctrl+Alt+Shift+'" },
+    { "action": "autoColorSelection",  "key": "Ctrl+Alt+Shift+A" },
+    { "action": "autoColorSheet",      "key": "Ctrl+Alt+Shift+S" },
+    { "action": "autoColorWorkbook",   "key": "Ctrl+Alt+Shift+Q" },
+
+    { "action": "horizontalCycle",     "key": "Ctrl+Shift+H" },
+    { "action": "leftIndentCycle",     "key": "Ctrl+Shift+I" },
+
+    { "action": "bottomBorderCycle",   "key": "Ctrl+Alt+Shift+Down" },
+    { "action": "leftBorderCycle",     "key": "Ctrl+Alt+Shift+Left" },
+    { "action": "rightBorderCycle",    "key": "Ctrl+Alt+Shift+Right" },
+    { "action": "outsideBorderCycle",  "key": "Ctrl+Shift+7" },
+    { "action": "noBorder",            "key": "Ctrl+Shift+-" },
+
+    { "action": "fontSizeCycle",       "key": "Ctrl+Alt+Shift+G" },
+    { "action": "increaseFont",        "key": "Ctrl+Alt+Shift+F" },
+    { "action": "decreaseFont",        "key": "Ctrl+Alt+Shift+B" },
+
+    { "action": "capturePaintbrush",   "key": "Ctrl+Alt+Shift+C" },
+    { "action": "applyPaintbrush",     "key": "Ctrl+Alt+Shift+P" },
+
+    { "action": "underlineCycle",      "key": "Ctrl+Shift+U" },
+    { "action": "wrapTextToggle",      "key": "Ctrl+Shift+W" },
+    { "action": "leaderDots",          "key": "Ctrl+Alt+Shift+L" },
+    { "action": "footnoteCycle",       "key": "Ctrl+Shift+6" },
+    { "action": "footnoteToggle",      "key": "Ctrl+Alt+Shift+6" },
+    { "action": "listCycle",           "key": "Ctrl+Shift+L" }
+  ]
+}

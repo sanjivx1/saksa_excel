@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>a1b2c3d4-e5f6-7890-abcd-ef1234567890</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Your Name</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="MyMacabacus" />
+  <Description DefaultValue="Macabacus-style productivity shortcuts for financial modelling." />
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="ExcelApi" MinVersion="1.12" />
+    </Sets>
+  </Requirements>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/src/commands.html" />
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <!-- ═══════════════════════════════════════════════════════
+       VERSION OVERRIDES — Ribbon + Commands + Shortcuts
+       ═══════════════════════════════════════════════════════ -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <AllFormFactors>
+          <ExtensionPoint xsi:type="Commands">
+            <OfficeTab id="TabHome">
+
+              <!-- ─── MODELING ─── -->
+              <Group id="grp.modeling">
+                <Label resid="grp.modeling.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                <Control xsi:type="Button" id="btn.errorWrap">
+                  <Label resid="btn.errorWrap.label" />
+                  <Supertip><Title resid="btn.errorWrap.label" /><Description resid="btn.errorWrap.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>errorWrap</FunctionName></Action>
+                </Control>
+              </Group>
+
+              <!-- ─── PASTE ─── -->
+              <Group id="grp.paste">
+                <Label resid="grp.paste.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                <Control xsi:type="Button" id="btn.pasteCopy">
+                  <Label resid="btn.pasteCopy.label" />
+                  <Supertip><Title resid="btn.pasteCopy.label" /><Description resid="btn.pasteCopy.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>pasteCopy</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.pasteInsert">
+                  <Label resid="btn.pasteInsert.label" />
+                  <Supertip><Title resid="btn.pasteInsert.label" /><Description resid="btn.pasteInsert.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>pasteInsert</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.pasteDuplicate">
+                  <Label resid="btn.pasteDuplicate.label" />
+                  <Supertip><Title resid="btn.pasteDuplicate.label" /><Description resid="btn.pasteDuplicate.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>pasteDuplicate</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.pasteTranspose">
+                  <Label resid="btn.pasteTranspose.label" />
+                  <Supertip><Title resid="btn.pasteTranspose.label" /><Description resid="btn.pasteTranspose.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>pasteTranspose</FunctionName></Action>
+                </Control>
+              </Group>
+
+              <!-- ─── NUMBERS ─── -->
+              <Group id="grp.numbers">
+                <Label resid="grp.numbers.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                <Control xsi:type="Button" id="btn.generalNumberCycle">
+                  <Label resid="btn.generalNumberCycle.label" />
+                  <Supertip><Title resid="btn.generalNumberCycle.label" /><Description resid="btn.generalNumberCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>generalNumberCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.dateCycle">
+                  <Label resid="btn.dateCycle.label" />
+                  <Supertip><Title resid="btn.dateCycle.label" /><Description resid="btn.dateCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>dateCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.currencyCycle">
+                  <Label resid="btn.currencyCycle.label" />
+                  <Supertip><Title resid="btn.currencyCycle.label" /><Description resid="btn.currencyCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>currencyCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.percentCycle">
+                  <Label resid="btn.percentCycle.label" />
+                  <Supertip><Title resid="btn.percentCycle.label" /><Description resid="btn.percentCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>percentCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.multipleCycle">
+                  <Label resid="btn.multipleCycle.label" />
+                  <Supertip><Title resid="btn.multipleCycle.label" /><Description resid="btn.multipleCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>multipleCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.binaryCycle">
+                  <Label resid="btn.binaryCycle.label" />
+                  <Supertip><Title resid="btn.binaryCycle.label" /><Description resid="btn.binaryCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>binaryCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.increaseDecimals">
+                  <Label resid="btn.increaseDecimals.label" />
+                  <Supertip><Title resid="btn.increaseDecimals.label" /><Description resid="btn.increaseDecimals.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>increaseDecimals</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.decreaseDecimals">
+                  <Label resid="btn.decreaseDecimals.label" />
+                  <Supertip><Title resid="btn.decreaseDecimals.label" /><Description resid="btn.decreaseDecimals.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>decreaseDecimals</FunctionName></Action>
+                </Control>
+              </Group>
+
+              <!-- ─── COLORS ─── -->
+              <Group id="grp.colors">
+                <Label resid="grp.colors.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                <Control xsi:type="Button" id="btn.blueBlackToggle">
+                  <Label resid="btn.blueBlackToggle.label" />
+                  <Supertip><Title resid="btn.blueBlackToggle.label" /><Description resid="btn.blueBlackToggle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>blueBlackToggle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.fontColorCycle">
+                  <Label resid="btn.fontColorCycle.label" />
+                  <Supertip><Title resid="btn.fontColorCycle.label" /><Description resid="btn.fontColorCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>fontColorCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.fillColorCycle">
+                  <Label resid="btn.fillColorCycle.label" />
+                  <Supertip><Title resid="btn.fillColorCycle.label" /><Description resid="btn.fillColorCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>fillColorCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.autoColorSelection">
+                  <Label resid="btn.autoColorSelection.label" />
+                  <Supertip><Title resid="btn.autoColorSelection.label" /><Description resid="btn.autoColorSelection.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>autoColorSelection</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.autoColorSheet">
+                  <Label resid="btn.autoColorSheet.label" />
+                  <Supertip><Title resid="btn.autoColorSheet.label" /><Description resid="btn.autoColorSheet.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>autoColorSheet</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.autoColorWorkbook">
+                  <Label resid="btn.autoColorWorkbook.label" />
+                  <Supertip><Title resid="btn.autoColorWorkbook.label" /><Description resid="btn.autoColorWorkbook.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>autoColorWorkbook</FunctionName></Action>
+                </Control>
+              </Group>
+
+              <!-- ─── BORDERS ─── -->
+              <Group id="grp.borders">
+                <Label resid="grp.borders.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                <Control xsi:type="Button" id="btn.bottomBorderCycle">
+                  <Label resid="btn.bottomBorderCycle.label" />
+                  <Supertip><Title resid="btn.bottomBorderCycle.label" /><Description resid="btn.bottomBorderCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>bottomBorderCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.outsideBorderCycle">
+                  <Label resid="btn.outsideBorderCycle.label" />
+                  <Supertip><Title resid="btn.outsideBorderCycle.label" /><Description resid="btn.outsideBorderCycle.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>outsideBorderCycle</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.noBorder">
+                  <Label resid="btn.noBorder.label" />
+                  <Supertip><Title resid="btn.noBorder.label" /><Description resid="btn.noBorder.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>noBorder</FunctionName></Action>
+                </Control>
+              </Group>
+
+              <!-- ─── PAINTBRUSH ─── -->
+              <Group id="grp.paintbrush">
+                <Label resid="grp.paintbrush.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                <Control xsi:type="Button" id="btn.capturePaintbrush">
+                  <Label resid="btn.capturePaintbrush.label" />
+                  <Supertip><Title resid="btn.capturePaintbrush.label" /><Description resid="btn.capturePaintbrush.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>capturePaintbrush</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btn.applyPaintbrush">
+                  <Label resid="btn.applyPaintbrush.label" />
+                  <Supertip><Title resid="btn.applyPaintbrush.label" /><Description resid="btn.applyPaintbrush.desc" /></Supertip>
+                  <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>applyPaintbrush</FunctionName></Action>
+                </Control>
+              </Group>
+
+            </OfficeTab>
+          </ExtensionPoint>
+        </AllFormFactors>
+
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="addin.title" />
+            <Description resid="addin.desc" />
+            <LearnMoreUrl resid="learnmore.url" />
+          </GetStarted>
+
+          <FunctionFile resid="commands.url" />
+
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="grp.modeling.desktop">
+                <Label resid="grp.modeling.label" />
+                <Icon><bt:Image size="16" resid="icon16" /><bt:Image size="32" resid="icon32" /></Icon>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <!-- ═══════════════════════════════════════════════════════
+         RESOURCES
+         ═══════════════════════════════════════════════════════ -->
+    <Resources>
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="https://localhost:3000/assets/icon-16.png" />
+        <bt:Image id="icon32" DefaultValue="https://localhost:3000/assets/icon-32.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="commands.url"  DefaultValue="https://localhost:3000/src/commands.html" />
+        <bt:Url id="learnmore.url" DefaultValue="https://localhost:3000" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="addin.title"                   DefaultValue="MyMacabacus" />
+        <bt:String id="grp.modeling.label"            DefaultValue="Modeling" />
+        <bt:String id="grp.paste.label"               DefaultValue="Paste" />
+        <bt:String id="grp.numbers.label"             DefaultValue="Numbers" />
+        <bt:String id="grp.colors.label"              DefaultValue="Colors" />
+        <bt:String id="grp.borders.label"             DefaultValue="Borders" />
+        <bt:String id="grp.paintbrush.label"          DefaultValue="Paintbrush" />
+        <bt:String id="btn.errorWrap.label"           DefaultValue="Error Wrap" />
+        <bt:String id="btn.pasteCopy.label"           DefaultValue="Copy (Internal)" />
+        <bt:String id="btn.pasteInsert.label"         DefaultValue="Paste Insert" />
+        <bt:String id="btn.pasteDuplicate.label"      DefaultValue="Paste Duplicate" />
+        <bt:String id="btn.pasteTranspose.label"      DefaultValue="Paste Transpose" />
+        <bt:String id="btn.generalNumberCycle.label"  DefaultValue="Number" />
+        <bt:String id="btn.dateCycle.label"           DefaultValue="Date" />
+        <bt:String id="btn.currencyCycle.label"       DefaultValue="Currency" />
+        <bt:String id="btn.percentCycle.label"        DefaultValue="Percent" />
+        <bt:String id="btn.multipleCycle.label"       DefaultValue="Multiple" />
+        <bt:String id="btn.binaryCycle.label"         DefaultValue="Binary" />
+        <bt:String id="btn.increaseDecimals.label"    DefaultValue="+.0" />
+        <bt:String id="btn.decreaseDecimals.label"    DefaultValue="-.0" />
+        <bt:String id="btn.blueBlackToggle.label"     DefaultValue="Blue/Black" />
+        <bt:String id="btn.fontColorCycle.label"      DefaultValue="Font Color" />
+        <bt:String id="btn.fillColorCycle.label"      DefaultValue="Fill Color" />
+        <bt:String id="btn.autoColorSelection.label"  DefaultValue="AutoColor Selection" />
+        <bt:String id="btn.autoColorSheet.label"      DefaultValue="AutoColor Sheet" />
+        <bt:String id="btn.autoColorWorkbook.label"   DefaultValue="AutoColor Workbook" />
+        <bt:String id="btn.bottomBorderCycle.label"   DefaultValue="Bottom Border" />
+        <bt:String id="btn.outsideBorderCycle.label"  DefaultValue="Outside Border" />
+        <bt:String id="btn.noBorder.label"            DefaultValue="No Border" />
+        <bt:String id="btn.capturePaintbrush.label"   DefaultValue="Capture Style" />
+        <bt:String id="btn.applyPaintbrush.label"     DefaultValue="Apply Style" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="addin.desc"                    DefaultValue="Macabacus-style productivity tools for financial modelling." />
+        <bt:String id="btn.errorWrap.desc"            DefaultValue="Wraps the selected formula(s) in IFERROR. Ctrl+Shift+E" />
+        <bt:String id="btn.pasteCopy.desc"            DefaultValue="Copies selection to internal clipboard. Ctrl+Alt+C" />
+        <bt:String id="btn.pasteInsert.desc"          DefaultValue="Pastes values from internal clipboard. Ctrl+Alt+I" />
+        <bt:String id="btn.pasteDuplicate.desc"       DefaultValue="Pastes formulas from internal clipboard. Ctrl+Alt+D" />
+        <bt:String id="btn.pasteTranspose.desc"       DefaultValue="Pastes transposed values. Ctrl+Alt+T" />
+        <bt:String id="btn.generalNumberCycle.desc"   DefaultValue="Cycles through number formats: 0 / 0.0 / 0.00. Ctrl+Shift+1" />
+        <bt:String id="btn.dateCycle.desc"            DefaultValue="Cycles through date formats. Ctrl+Shift+2" />
+        <bt:String id="btn.currencyCycle.desc"        DefaultValue="Cycles through currency formats. Ctrl+Shift+4" />
+        <bt:String id="btn.percentCycle.desc"         DefaultValue="Cycles through percent formats. Ctrl+Shift+5" />
+        <bt:String id="btn.multipleCycle.desc"        DefaultValue="Cycles through multiple formats (1.0x). Ctrl+Shift+8" />
+        <bt:String id="btn.binaryCycle.desc"          DefaultValue="Cycles through yes/no formats. Ctrl+Shift+Y" />
+        <bt:String id="btn.increaseDecimals.desc"     DefaultValue="Adds one decimal place. Ctrl+," />
+        <bt:String id="btn.decreaseDecimals.desc"     DefaultValue="Removes one decimal place. Ctrl+." />
+        <bt:String id="btn.blueBlackToggle.desc"      DefaultValue="Toggles font between blue (hardcode) and black. Ctrl+Shift+;" />
+        <bt:String id="btn.fontColorCycle.desc"       DefaultValue="Cycles font color through model palette. Ctrl+Shift+'" />
+        <bt:String id="btn.fillColorCycle.desc"       DefaultValue="Cycles fill color through model palette. Ctrl+Shift+K" />
+        <bt:String id="btn.autoColorSelection.desc"   DefaultValue="Auto-colors selection: blue=hardcode, black=formula, green=link. Ctrl+Alt+Shift+A" />
+        <bt:String id="btn.autoColorSheet.desc"       DefaultValue="Auto-colors entire sheet. Ctrl+Alt+Shift+S" />
+        <bt:String id="btn.autoColorWorkbook.desc"    DefaultValue="Auto-colors entire workbook. Ctrl+Alt+Shift+Q" />
+        <bt:String id="btn.bottomBorderCycle.desc"    DefaultValue="Cycles bottom border weight. Ctrl+Alt+Shift+Down" />
+        <bt:String id="btn.outsideBorderCycle.desc"   DefaultValue="Cycles outside border weight. Ctrl+Shift+7" />
+        <bt:String id="btn.noBorder.desc"             DefaultValue="Removes all borders. Ctrl+Shift+-" />
+        <bt:String id="btn.capturePaintbrush.desc"    DefaultValue="Captures full cell style to clipboard. Ctrl+Alt+Shift+C" />
+        <bt:String id="btn.applyPaintbrush.desc"      DefaultValue="Applies captured style to selection. Ctrl+Alt+Shift+P" />
+      </bt:LongStrings>
+    </Resources>
+
+    <!-- ═══════════════════════════════════════════════════════
+         KEYBOARD SHORTCUTS
+         ═══════════════════════════════════════════════════════ -->
+    <ExtendedOverrides Url="https://localhost:3000/src/shortcuts.json" />
+
+  </VersionOverrides>
+</OfficeApp>
